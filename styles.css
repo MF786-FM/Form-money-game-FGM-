@@ -1,0 +1,434 @@
+/* ========================================================= */
+/* BASE & RESET */
+/* ========================================================= */
+
+/* 🛑 مکمل چوڑائی اور Horizontal Scroll کو ہٹانا */
+html, body {
+    overflow-x: hidden; 
+    width: 100%;
+    /* 🛑 عالمی طور پر Box Sizing کو Border-Box پر سیٹ کرنا */
+    box-sizing: border-box;
+}
+
+*, *::before, *::after {
+    /* یقینی بنانے کے لیے کہ ہر عنصر box-sizing استعمال کرے */
+    box-sizing: inherit;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #38761d; /* گہرے سبز رنگ کا بیک گراؤنڈ */
+    color: #333;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center; 
+    align-items: flex-start; 
+    min-height: 100vh;
+}
+
+h2, h3 {
+    color: #434a54; 
+    margin-top: 10px;
+}
+
+button {
+    background-color: #4CAF50; 
+    color: white;
+    border: 2px solid #38761d;
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #5cb85c;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+/* ========================================================= */
+/* UI OVERLAY & HEADER BAR */
+/* ========================================================= */
+
+#ui-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.header-bar {
+    background-color: #f7b243; 
+    color: #434a54;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box; 
+}
+
+/* 🛑 نیا: .stat کو flex بنا کر آئیکنز کو عمودی طور پر سیدھ میں لائیں */
+.header-bar .stat {
+    display: flex; /* بچوں کو ایک قطار میں لانے کے لیے */
+    align-items: center; /* بچوں کو عمودی طور پر سینٹر کرتا ہے */
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-right: 10px; 
+}
+
+/* 🛑 نیا: FGM ٹوکن آئیکن سٹائلنگ */
+.token-icon {
+    width: 22px; /* آئیکن کا سائز */
+    height: 22px;
+    /* vertical-align: middle; کو flex باکس میں align-items: center ہینڈل کرے گا */
+    margin-right: 4px; /* ویلیو سے فاصلہ */
+}
+
+#main-menu-btn {
+    background-color: #e9573f; 
+    border-color: #a43a2c;
+    padding: 5px 10px; 
+}
+
+#main-menu-btn:hover {
+    background-color: #f6725c;
+}
+
+/* Selected Item Display */
+
+#selected-item-display {
+    position: absolute;
+    top: 60px; 
+    right: 5px; 
+    background-color: #ffffff;
+    border: 3px solid #434a54;
+    border-radius: 10px;
+    padding: 5px 10px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    cursor: pointer; /* اسے کلک کرنے کے قابل بنائیں */
+}
+
+#selected-item-display .item-icon {
+    font-size: 2em;
+    display: block;
+    line-height: 1;
+}
+
+#selected-item-display .item-name {
+    font-size: 0.7em; 
+    font-weight: bold;
+}
+
+#selected-item-display .item-count {
+    font-size: 0.9em;
+    color: #007bff;
+}
+
+/* ========================================================= */
+/* GAME SCREENS & CONTAINER (سفید بیک گراؤنڈ) */
+/* ========================================================= */
+
+#game-screens-container {
+    margin-top: 80px; 
+    width: 90%; 
+    padding: 10px; 
+    background-color: #f5f7fa; 
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    min-height: 70vh;
+}
+
+.game-screen {
+    padding: 10px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================================= */
+/* FARM / PLOT GRID (بھورا بیک گراؤنڈ) */
+/* ========================================================= */
+
+/* 🛑 نیا: مین فارم کنٹینر کو اندرونی فاصلہ دیں تاکہ پلاٹ دیوار سے نہ ٹکرائیں */
+#farm-screen .game-content-container {
+    padding: 0px 5px; /* دائیں اور بائیں سے تھوڑا فاصلہ دیں */
+}
+
+#farm-plots-container {
+    /* 🛑 اہم تبدیلی: grid-template-columns کو JS سے آنے والے متغیرات پر چھوڑ دیں */
+    /* ہم یہاں ڈیفالٹ سائز کو ہٹا رہے ہیں تاکہ JS کا کوڈ override نہ ہو */
+    display: grid;
+    
+    /* Plot Gap کو JS سے آنے والے متغیرات پر چھوڑ دیں */
+    gap: var(--plot-gap, 10px); 
+    
+    padding: 5px; 
+    background-color: #a9805d; 
+    border-radius: 5px;
+    margin: 20px auto;
+    width: fit-content; 
+    justify-content: center; 
+    /* اگر اسکرین پر جگہ کم ہو تو یہ اسے سکڑنے میں مدد دے گا */
+    max-width: 100%; 
+}
+
+.plot {
+    /* 🛑 اہم تبدیلی: Plot کا سائز اب مکمل طور پر JS کے ویری ایبل (--plot-size) سے کنٹرول ہوگا */
+    width: var(--plot-size, 50px); 
+    height: var(--plot-size, 50px); 
+    
+    background-color: #6d4c41; 
+    border: 2px solid #4e342e;
+    border-radius: 5px;
+    
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    
+    font-size: 1.4em; 
+    cursor: pointer;
+    transition: background-color 0.1s;
+}
+
+.plot:hover {
+    background-color: #795548;
+}
+
+.plot.ready-to-harvest {
+    background-color: #ffeb3b; 
+    border-color: #fbc02d;
+}
+
+.plot .plot-status-text {
+    font-size: 0.40em; 
+    font-weight: bold;
+    margin-top: 2px; 
+}
+
+.plot .plot-icon {
+    font-size: 1.0em; 
+    line-height: 1;
+}
+
+
+.upgrade-area {
+    margin: 20px auto;
+    text-align: center;
+    padding: 10px;
+    border: 1px dashed #434a54;
+    border-radius: 5px;
+    width: 95%; 
+    box-sizing: border-box;
+}
+
+/* ========================================================= */
+/* SHOP & INVENTORY ITEMS LISTS */
+/* ========================================================= */
+
+.items-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fafafa;
+    justify-content: center; 
+}
+
+.shop-item, .inventory-item {
+    background-color: #ffffff;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 8px;
+    width: 120px; 
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: border-color 0.2s;
+}
+
+.shop-item:hover, .inventory-item:hover {
+    border-color: #4CAF50;
+}
+
+.inventory-item.selected {
+    border-color: #007bff; 
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+}
+
+.item-icon {
+    font-size: 2em;
+    display: block;
+}
+
+.item-count {
+    font-weight: bold;
+    color: #e9573f;
+}
+
+/* ========================================================= */
+/* MODALS (MENU & QUANTITY) */
+/* ========================================================= */
+
+.modal {
+    display: none; /* پہلے چھپا ہوا رہے گا (Quantity Modal کے لیے بھی ضروری) */
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box; 
+    /* اگر JS اسے 'block' کر دے تو یہ نظر آئے گا */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);
+    text-align: center;
+    width: 90%; 
+    max-width: 400px; /* دونوں Modal کے لیے میکس وڈتھ */
+    position: relative;
+    margin: 10% auto; /* Menu Modal کے لیے مارجن کو ہٹایا گیا تاکہ یہ سینٹر میں رہے */
+}
+
+/* Menu Modal Buttons */
+#menu-modal .modal-content button {
+    display: block;
+    width: 90%;
+    margin: 10px auto;
+    background-color: #434a54;
+    border-color: #333;
+}
+
+#menu-modal .modal-content .close-btn {
+    background-color: #f6725c;
+    margin-top: 20px;
+}
+
+/* ----------------- Quantity Modal Specific Styles ----------------- */
+
+.close-button {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-input-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+#quantity-input {
+    width: 65%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#max-button {
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #f44336;
+    color: white;
+    width: 30%;
+    margin-left: 5px;
+}
+
+#confirm-button {
+    display: block;
+    width: 100%;
+    margin-top: 15px;
+    background-color: #007bff;
+    border-color: #0056b3;
+    font-size: 1.1em;
+}
+/* ========================================================= */
+/* EXCHANGE SCREEN */
+/* ========================================================= */
+
+.exchange-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background-color: #e0f2f1; 
+    border-radius: 5px;
+    width: 90%; 
+    max-width: 400px; 
+    margin: 20px auto;
+}
+
+.exchange-buttons button {
+    width: 100%;
+    background-color: #00bcd4; 
+    border-color: #0097a7;
+}
+
+.exchange-buttons button:hover {
+    background-color: #26c6da;
+}
+
+/* ========================================================= */
+/* MEDIA QUERY FOR SMALL SCREENS (موبائل ڈیوائسز) */
+/* ========================================================= */
+
+@media (max-width: 400px) {
+    
+    /* سفید کنٹینر کی Padding کو مزید کم کریں تاکہ زیادہ گنجائش ملے */
+    #game-screens-container {
+        padding: 5px; 
+        width: 95%; /* سکرین وڈتھ کا تھوڑا زیادہ استعمال کریں */
+    }
+    
+    /* موبائل پر Selected Item Display کو تھوڑا اور نیچے لائیں */
+    #selected-item-display {
+        top: 55px;
+        font-size: 0.9em;
+    }
+
+    /* 🛑 اہم: گرڈ لے آؤٹ کو لچکدار رکھیں */
+    #farm-plots-container {
+        /* Plot Gap کو تھوڑا کم کریں اگر آپ کا JS اسے 10px پر سیٹ کر رہا ہے */
+        gap: var(--plot-gap, 5px); 
+    }
+    
+    /* 🛑 Plot کا سائز مزید کم کریں تاکہ 5 پلاٹ آسانی سے فٹ ہو جائیں */
+    /* یہ CSS ویری ایبل کو override کرے گا اگر JS اسکرین کو ڈیٹیکٹ نہیں کر رہا */
+    .plot {
+        width: 55px; 
+        height: 55px; 
+    }
+}

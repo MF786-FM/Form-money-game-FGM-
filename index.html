@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Game Money (FGM)</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+
+<audio id="background-music" loop>
+    <source src="music/music.mp3" type="audio/mpeg"> 
+</audio>
+
+    <div id="ui-overlay">
+
+        <div class="header-bar">
+            <span class="stat">💰 Coins: <span id="coins-display">0</span></span>
+<span class="stat">
+    <img src="images/fgm_token_icon.png" alt="FGM Token" class="token-icon"> 
+    
+    <span id="fgm-display">0.00</span>
+</span>
+
+<button id="play-music-btn" onclick="toggleMusic()">▶️ Play Music</button>
+
+            <button id="main-menu-btn" onclick="openMenuModal()">≡ MENU</button>
+        </div>
+        
+        <div id="selected-item-display" onclick="toggleInventory()">
+            <span class="item-icon">✋</span>
+            <span id="selected-item-name" class="item-name">Hand</span>
+            <span class="item-count" id="selected-item-count">∞</span>
+        </div>
+    </div> 
+    
+    <div id="game-screens-container">
+        
+        <div id="farm-screen" class="game-screen" style="display:block;"> 
+            <h2>🚜 The Farm</h2>
+            
+            <div id="farm-plots-container" class="plot-grid">
+            </div>
+            
+            <div class="upgrade-area">
+                <p>Total Soil: <span id="farm-soil-count">6</span></p>
+                <button id="farm-upgrade-btn" onclick="handleFarmExpansion()">
+                    Expand Farm: <span id="farm-cost">5 💎 FGM (Adds 2 Soil)</span>
+                </button>
+                <p id="farm-max-msg" style="display:none; color: red;">MAX LEVEL REACHED!</p>
+            </div>
+
+            <div id="farm-seed-selection" class="selection-bar">
+                 </div>
+
+        </div> 
+        
+        <div id="shop-screen" class="game-screen" style="display:none;">
+            <h2>🛒 The Market</h2>
+            
+            <h3>Buy Seeds (Coins):</h3>
+            <div id="buy-seeds-container" class="items-list">
+                 </div>
+            
+            <h3>Buy Tools (Coins):</h3>
+            <div id="buy-tools-container" class="items-list">
+                 </div>
+            <h3>Sell Crops:</h3>
+
+            <div class="shop-section">
+                <h4>💰 Sell for Coins</h4>
+                <div id="sell-for-coins-container" class="items-list sell-container">
+                    </div>
+            </div>
+
+            <div class="shop-section">
+                <h4>💎 Sell for FGM (Tokens)</h4>
+                <div id="sell-for-fgm-container" class="items-list sell-container">
+                    </div>
+            </div>
+
+        </div> 
+        
+        <div id="quantity-modal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close-button" onclick="closeModal('quantity-modal')">&times;</span>
+                <h3 id="modal-title">Select Quantity</h3>
+                
+                <p id="modal-item-info" class="modal-info"></p>
+                
+                <div class="modal-input-group">
+                    <input type="number" id="quantity-input" min="1" value="1" placeholder="Enter quantity">
+                    <button id="max-button" onclick="setMaxQuantity()">MAX</button>
+                </div>
+                
+                <button id="confirm-button">Confirm</button>
+            </div>
+        </div>
+        
+        <div id="nft-shop-screen" class="game-screen" style="display:none;">
+            <h2>💎 NFT Tools Shop</h2>
+            <p>Purchase advanced, high-durability tools using **FGM** token.</p>
+            
+            <div id="nft-shop-items-container" class="items-list">
+                 </div>
+        </div> 
+        
+        <div id="inventory-screen" class="game-screen" style="display:none;">
+            <h2>🎒 Player Inventory</h2>
+            <p>Click on an item to select it as your active tool/seed.</p>
+            <button class="nav-button" onclick="toggleInventory()">
+    🎒 Inventory
+</button>
+
+            <h3>🛠️ Tools & Equipment (Click to Select)</h3>
+            <div id="inventory-tools-container" class="items-list category-view">
+                </div>
+            
+            <h3>🌱 Seeds (Click to Select)</h3>
+            <div id="inventory-seeds-container" class="items-list category-view">
+                </div>
+
+            <h3>📦 Crops (Resources)</h3>
+            <div id="inventory-crops-container" class="items-list category-view">
+                </div>
+
+        </div> 
+        
+        <div id="exchange-screen" class="game-screen" style="display:none;">
+            <h2>🔄 Exchange / Wallet</h2>
+            <div class="exchange-buttons">
+                <button onclick="connectWallet()">1. Connect Wallet</button>
+                <button onclick="handleWithdraw()">2. Withdraw FGM</button>
+                <button onclick="handleDeposit()">3. Deposit FGM</button>
+                <button onclick="buyCoinsWithFGM()">4. FGM to Buy Coins (1💎 FGM = 100 💰 Coins)</button>
+            </div>
+        </div> 
+    
+    </div> 
+    
+    <div id="menu-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <h3>Game Menu</h3>
+            <button onclick="showScreen('farm'); closeModal('menu-modal')">1. 🚜 Farm</button>
+            <button onclick="showScreen('shop'); closeModal('menu-modal')">2. 🛒 Shop</button>
+            <button onclick="showScreen('nft-shop'); closeModal('menu-modal')">3. 💎 NFT Shop</button>
+            <button onclick="showScreen('inventory'); closeModal('menu-modal')">4. 🎒 Inventory</button>
+            <button onclick="showScreen('exchange'); closeModal('menu-modal')">5. 🔄 Exchange</button>
+            <button onclick="closeModal('menu-modal')" class="close-btn">Close</button>
+        </div>
+    </div>
+
+
+    <script src="game.js"></script>
+
+</body>
+</html>
